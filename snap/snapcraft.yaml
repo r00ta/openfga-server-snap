@@ -1,0 +1,38 @@
+name: openfga-server
+version: '1.10.3'
+summary: openfga server
+description: |
+  Openfga server as a snap.
+
+grade: stable # must be 'stable' to release into candidate/stable channels
+confinement: strict  # use 'strict' once you have the right plugs and slots
+base: core24
+
+platforms:
+  amd64:
+    build-on: [amd64]
+
+apps:
+  openfga-server:
+    daemon: simple
+    command: bin/run-openfga
+    plugs: [home, network, network-bind]
+
+parts:
+  openfga:
+    plugin: nil
+    source: https://github.com/openfga/openfga/releases/download/v1.10.3/openfga_1.10.3_linux_amd64.tar.gz 
+    source-checksum: sha256/cbf0ddaddd9580dc0b9d6af70265853c53b4847ff1ac91a9fd06b97ed6f97efb
+    override-pull: |
+      set -eux
+      craftctl default
+      mkdir -p $CRAFT_PART_INSTALL/bin
+      mv openfga $CRAFT_PART_INSTALL/bin
+    stage:
+      - bin/openfga
+    prime:
+      - bin/openfga
+
+  tree:
+    plugin: dump
+    source: snap/local/tree

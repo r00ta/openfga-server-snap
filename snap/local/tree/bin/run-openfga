@@ -1,0 +1,4 @@
+#!/bin/bash -e
+
+exec "$SNAP/bin/openfga" run
+
